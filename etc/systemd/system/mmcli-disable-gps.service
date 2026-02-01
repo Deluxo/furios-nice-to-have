@@ -1,0 +1,11 @@
+[Unit]
+Description=Disable a mmcli setting that interferes with fast location retrieval
+After=graphical.target
+Requires=graphical.target
+
+[Service]
+Type=oneshot
+ExecStart=mmcli -m 0 --location-disable-gps-raw
+
+[Install]
+WantedBy=graphical.target
